@@ -1,4 +1,7 @@
 from pathlib import Path
+from watchdog.events import FileSystemEventHandler
+from watchdog.observers import Observer
+
 
 SUFFIXES = {
     # Images
@@ -24,9 +27,9 @@ SUFFIXES = {
     ".deb": "Packages",
     ".rpm": "Packages",
     # Media
-    ".mp4": "Video",
-    ".mkv": "Video",
-    ".webm": "Video",
+    ".mp4": "Videos",
+    ".mkv": "Videos",
+    ".webm": "Videos",
     ".mp3": "Audio",
     ".flac": "Audio",
     ".wav": "Audio",
@@ -46,6 +49,7 @@ class Organize:
         if not output_dir:
             self.output_dir = input_dir
         self.dry_run = dry_run
+        self.move_history = {}
 
     def sort_files(self):
         """Organize files into type specific folders"""
@@ -73,8 +77,13 @@ class Organize:
 
                 new_location = suffix_dir / item.name
 
-                print(f"moved {item} to {new_location}")
+                # log changes
+                self.move_history[str(item)] = str(new_location)
 
             # skip directories for now
             elif item.is_dir():
                 pass
+
+        print(f"{len(self.move_history)} file(s) found")
+        for i in self.move_history:
+            print(f"{i} -> {self.move_history[i]}")
