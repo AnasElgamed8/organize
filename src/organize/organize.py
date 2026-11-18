@@ -75,7 +75,11 @@ class Organize:
                     suffix_dir.mkdir(exist_ok=True)
                     # save the file to its new location
                     new_location = suffix_dir / item.name
-                    item.rename(new_location)
+                    if not new_location.exists():
+                        item.rename(new_location)
+                    else:
+                        print(f"File {new_location} already exists, skipping")
+                        continue
 
                 new_location = suffix_dir / item.name
 
