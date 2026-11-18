@@ -48,6 +48,8 @@ class Organize:
         self.input_dir = input_dir
         if not output_dir:
             self.output_dir = input_dir
+        else:
+            self.output_dir = output_dir
         self.dry_run = dry_run
         self.move_history = {}
 
