@@ -8,7 +8,6 @@ def main():
     parser = argparse.ArgumentParser(
         prog="Organize",
         description="A small CLI program that organizes your directory of choice",
-        epilog="Text at the bottom of help",
     )
 
     parser.add_argument(
