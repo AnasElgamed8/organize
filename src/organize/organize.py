@@ -41,14 +41,17 @@ IGNORE_LIST = [".part", ".download"]
 
 
 class Organize:
-    def __init__(self, input_dir: Path, output_dir=None, dry_run=False) -> None:
+    def __init__(self, input_dir: Path, output_dir=None, dry_run=None) -> None:
         self.input_dir = input_dir
         if not output_dir:
             self.output_dir = input_dir
+        self.dry_run = dry_run
 
     def sort_files(self):
         """Organize files into type specific folders"""
         # Loop through all the files in downloads directory
+        if self.dry_run:
+            print("DRY RUN")
         for item in self.input_dir.iterdir():
             # Move files, ignore folders
             if item.is_file():
@@ -60,12 +63,18 @@ class Organize:
                 else:
                     # Move it to misc if unknown
                     suffix_dir = self.output_dir / "Misc"
-                # make it if it doesn't exist
-                suffix_dir.mkdir(exist_ok=True)
-                # save the file to its new location
+
+                if not self.dry_run:
+                    # make it if it doesn't exist
+                    suffix_dir.mkdir(exist_ok=True)
+                    # save the file to its new location
+                    new_location = suffix_dir / item.name
+                    item.rename(new_location)
+
                 new_location = suffix_dir / item.name
-                item.rename(new_location)
 
                 print(f"moved {item} to {new_location}")
+
+            # skip directories for now
             elif item.is_dir():
                 pass
