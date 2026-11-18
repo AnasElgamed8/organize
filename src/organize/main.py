@@ -16,11 +16,10 @@ def main():
         "-i",
         help="Path of the directory to organize",
         default=Path.home() / "Downloads",
+        type=Path,
     )
     parser.add_argument(
-        "--output_dir",
-        "-o",
-        help="Path of the output directory",
+        "--output_dir", "-o", help="Path of the output directory", type=Path
     )
     parser.add_argument("--dry-run", "-d", help="Dry run", action="store_true")
 
@@ -28,3 +27,7 @@ def main():
 
     program = Organize(args.input_dir, args.output_dir, args.dry_run)
     program.sort_files()
+
+
+if __name__ == "__main__":
+    main()
