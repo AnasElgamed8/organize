@@ -22,9 +22,16 @@ def main():
     )
     parser.add_argument("--dry-run", "-d", help="Dry run", action="store_true")
 
+    parser.add_argument(
+        "--include_dotfiles",
+        help="Whether to organize files starting with a dot",
+        action="store_false",
+    )
     args = parser.parse_args()
 
-    program = Organize(args.input_dir, args.output_dir, args.dry_run)
+    program = Organize(
+        args.input_dir, args.output_dir, args.dry_run, args.include_dotfiles
+    )
     program.sort_files()
 
 

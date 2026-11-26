@@ -44,13 +44,16 @@ IGNORE_LIST = [".part", ".download"]
 
 
 class Organize:
-    def __init__(self, input_dir: Path, output_dir=None, dry_run=None) -> None:
+    def __init__(
+        self, input_dir: Path, output_dir=None, dry_run=None, dots=None
+    ) -> None:
         self.input_dir = input_dir
         if not output_dir:
             self.output_dir = input_dir
         else:
             self.output_dir = output_dir
         self.dry_run = dry_run
+        self.dots = dots
         self.move_history = {}
 
     def sort_files(self):
@@ -58,9 +61,15 @@ class Organize:
         # Loop through all the files in downloads directory
         if self.dry_run:
             print("DRY RUN")
+        if self.dots:
+            print("Ignoring dotfiles")
+
         for item in self.input_dir.iterdir():
             # Move files, ignore folders
             if item.is_file():
+                if self.dots and item.name[0] == ".":
+                    continue
+
                 # specify the folder where this suffix is stored
                 if item.suffix in SUFFIXES:
                     suffix_dir = self.output_dir / SUFFIXES[item.suffix]
